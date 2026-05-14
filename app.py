@@ -20,7 +20,7 @@ with app.app_context():
     admin = User.query.filter_by(email='admin@parking.com').first()
 
     if not admin:
-        hashed_pw = generate_password_hash('Forgot password?')
+        hashed_pw = generate_password_hash('admin123')
 
         admin = User(
             full_name='admin',
