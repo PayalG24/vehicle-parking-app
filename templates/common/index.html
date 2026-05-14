@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome - Parking App</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .bg-image {
+            background: url('{{ url_for("static", filename="welcome-bg.jpg") }}') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            position: relative;
+            color: white;
+        }
+
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.5); /* dark overlay */
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .btn-group {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-image">
+    <div class="overlay text-center">
+        <h1 class="display-4">Welcome to the Vehicle Parking App</h1>
+        <p class="lead">Secure, Smart and Simple Parking Reservations</p>
+        <div class="btn-group">
+            <a href="/login" class="btn btn-light btn-lg mx-2">Login</a>
+            <a href="/register" class="btn btn-outline-light btn-lg mx-2">Register</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

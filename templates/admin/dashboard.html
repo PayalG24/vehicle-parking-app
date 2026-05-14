@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Parking App</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body, html {
+            height: 100%; margin: 0; font-family: 'Segoe UI', sans-serif;
+        }
+        .bg-image {
+            background-image: url('{{ url_for("static", filename="admin-bg.jpg") }}');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            color: white;
+        }
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        .card {
+            background-color: #ffffffcc;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-image">
+    <div class="overlay">
+        <nav class="navbar navbar-expand-lg navbar-dark px-4 mb-4">
+            <a class="navbar-brand" href="#">Admin Panel</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="/admin/dashboard">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/admin/users">Users</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/admin/stats">Summary</a></li>
+                </ul>
+                <a href="/logout" class="btn btn-outline-light">Logout</a>
+            </div>
+        </nav>
+
+        <div class="container">
+            <h2 class="text-white mb-4">Parking Lots</h2>
+
+            {% if lots %}
+
+            <!-- Quick Search Form -->
+            <form action="/admin/search" method="get" class="row g-2 mb-4">
+                <div class="col-md-4">
+                    <input type="text" name="q" class="form-control" placeholder="Search lots, spots, status..." required>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-warning w-100">Search</button>
+                </div>
+            </form>
+
+            <div class="row">
+                {% for lot in lots %}
+                <div class="col-md-4">
+                    <div class="card shadow mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ lot.name }}</h5>
+                            <p class="card-text">
+                                <strong>Location:</strong> {{ lot.location }}<br>
+                                <strong>Capacity:</strong> {{ lot.capacity }}<br>
+                                <strong>Rate:</strong> ₹{{ lot.price_per_hour }}/hr
+                            </p>
+                            <a href="/admin/edit_lot/{{ lot.id }}" class="btn btn-sm btn-primary">Edit</a>
+                            <form action="/admin/delete_lot/{{ lot.id }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this lot?')">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+                <p class="text-white">No parking lots available. Use the form below to add one.</p>
+            {% endif %}
+
+            <hr class="bg-light">
+
+            <h4 class="text-white">Add New Parking Lot</h4>
+            <form action="/admin/create_lot" method="POST" class="row g-3 text-white">
+                <div class="col-md-3">
+                    <input type="text" name="name" class="form-control" placeholder="Lot Name" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="location" class="form-control" placeholder="Location" required>
+                </div>
+                <div class="col-md-2">
+                    <input type="number" name="capacity" class="form-control" placeholder="Capacity" required>
+                </div>
+                <div class="col-md-2">
+                    <input type="number" step="0.01" name="price_per_hour" class="form-control" placeholder="Price/hr" required>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-success w-100">Add Lot</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
